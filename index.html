@@ -72,4 +72,21 @@ document.getElementById("importBtn").onclick=e=>{e.stopPropagation();menu.classL
 const so=new Set((localStorage.getItem(KEY)||"").split(",").filter(Boolean));ownedCells.forEach(c=>{if(so.has(c.dataset.id))c.classList.add("done")});
 let sr=new Set((localStorage.getItem(REPKEY)||"").split(",").filter(Boolean));if(sr.size===0){try{const old=JSON.parse(localStorage.getItem("cromos_fifa_2026_repetidos")||"{}");Object.keys(old).forEach(k=>{if(Number(old[k])>0)sr.add(k)})}catch(e){}}repeatCells.forEach(c=>{if(sr.has(c.dataset.id))c.classList.add("done")});
 update();
+</script><p class="note" id="offlineStatus" role="status">A preparar abertura sem Internet…</p>
+<script>
+(async () => {
+ const status = document.getElementById('offlineStatus');
+ try {
+  if (!('serviceWorker' in navigator)) throw new Error();
+  let registration = await navigator.serviceWorker.getRegistration('./');
+  if (!registration) {
+   if (!navigator.onLine) throw new Error();
+   registration = await navigator.serviceWorker.register('./sw.js');
+  }
+  await navigator.serviceWorker.ready;
+  status.textContent = 'Pronta para abrir sem Internet · versão offline 1';
+ } catch {
+  status.textContent = 'Liga a Internet e volta a abrir para preparar o modo offline.';
+ }
+})();
 </script></body></html>
